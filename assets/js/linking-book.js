@@ -76,6 +76,14 @@
     } catch (e) { /* the game saves at its own milestones anyway */ }
   }
 
+  // Quiet the game while it is only a picture in the book; wake it on the way back in.
+  function sound(on) {
+    try {
+      var a = frame && frame.contentWindow && frame.contentWindow.BTB_AUDIO;
+      if (a) { if (on) a.resume(); else a.suspend(); }
+    } catch (e) { /* sound is optional */ }
+  }
+
   function wantsFullscreen() {
     return window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   }
@@ -84,6 +92,7 @@
     load();
     win.classList.add('linked');
     document.body.classList.add('lb-open');
+    sound(true);
     if (wantsFullscreen() && win.requestFullscreen) {
       win.requestFullscreen().catch(function () { /* fixed layer is enough */ });
     }
@@ -92,6 +101,7 @@
 
   function unlink() {
     keepPlace();
+    sound(false);
     win.classList.remove('linked');
     document.body.classList.remove('lb-open');
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
