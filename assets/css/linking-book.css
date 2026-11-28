@@ -177,6 +177,7 @@ body.lb-open { overflow: hidden; }
   .lb-left { border-top: 1px solid rgba(110, 80, 30, 0.3); }
   .lb-page { padding: 18px 16px; }
   .lb-window { aspect-ratio: 3 / 4; }
+  .lb-caption { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) { .lb-veil span { animation: none; } }
