@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Beneath the Branches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a quiet illustrated book that you walk around inside; gnomic, second person.
+IDEA: the Almanac's garden at dusk, framed like a page; the Soul Tree is a bonsai in a clay pot.
+PICTURE: the pixel garden fills the screen; on the title, a large drawn bonsai with two branches.
+COLOUR and TYPE: deep garden green, parchment, clay; EB Garamond for every word.
+LAYOUT: world full screen, parchment dialogue at the bottom, thumb controls in the corners.
+*/
+:root{color-scheme:dark;--bg:#14200f;--ink:#2a2118;--paper:#f3e7cc;--paper2:#e6d5ad;--clay:#a8553a;--leaf:#5aa64f;--gold:#e0b04c;--line:#6b5233}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font:17px/1.45 "EB Garamond",Georgia,serif;color:var(--paper)}
+button{font:inherit;cursor:pointer}
+#world{position:fixed;inset:0}
+#world canvas{display:block}
+[hidden]{display:none!important}
+
+/* title */
+#title{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(120% 80% at 50% 20%,#2c4422 0%,#14200f 60%,#0c1409 100%);overflow:auto;touch-action:pan-y}
+#title .art{display:grid;place-items:center;padding:16px 16px 0}
+#title svg{width:min(78vw,340px);height:auto}
+#title .card{padding:0 max(5vw,18px) 28px;max-width:560px;margin:0 auto;width:100%}
+#title h1{font-weight:600;font-size:clamp(34px,8vw,48px);line-height:1.05;margin:0 0 6px;text-align:center;text-wrap:balance}
+#title .sub{margin:0 0 18px;text-align:center;color:#cfd8b8;font-style:italic}
+.mode{background:var(--paper);color:var(--ink);border-radius:10px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.mode h2{margin:0;font-size:22px;line-height:1.1}
+.mode p{margin:0;grid-column:1/-1;font-size:16px;color:#4a3d2c}
+.mode .btns{display:flex;gap:8px;grid-row:1;grid-column:2}
+.go{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600}
+.go.alt{background:transparent;color:var(--ink)}
+.note{font-size:14px;color:#aab592;text-align:center;margin:12px 0 0}
+
+/* hud */
+#hud{position:fixed;top:6px;left:6px;right:6px;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
+.chip{background:rgba(243,231,204,.82);color:var(--ink);border-radius:8px;padding:3px 8px;box-shadow:0 1px 0 rgba(0,0,0,.3);pointer-events:auto;cursor:pointer;min-width:0;max-width:calc(100vw - 150px);font:inherit;text-align:left;border:0}
+.chip-row{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+#stats{white-space:nowrap}
+#world canvas{-webkit-touch-callout:none}
+#stats{display:flex;gap:7px;font-weight:600;font-size:12px}
+.chip-more{font-size:11px;color:#6b5a40}
+#sap{display:flex;gap:2px}
+.leaf{display:inline-block;width:9px;height:9px;background:var(--leaf);border-radius:0 70% 0 70%;border:1px solid #234d21}
+.leaf.empty{background:#c9b994;border-color:#8e7a55}
+#goal{display:none;font-size:13px;font-style:italic;margin-top:3px;max-width:40ch;color:#4a3d2c;white-space:normal}
+#hud.open #goal{display:block}
+.top-btns{display:flex;gap:4px;pointer-events:auto;flex:none}
+.top-btns button{height:32px;min-width:34px;padding:0 8px;border-radius:8px;border:0;background:rgba(243,231,204,.82);color:var(--ink);font-weight:600;font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+#banner{position:fixed;top:46px;left:50%;transform:translateX(-50%);z-index:19;background:#2b2838;color:#efe6ff;border:1px solid #7f7aa6;border-radius:8px;padding:6px 12px;font-size:15px;max-width:min(92vw,520px);text-align:center}
+#toast{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);z-index:30;background:rgba(20,32,15,.92);border:1px solid #6f8f52;border-radius:8px;padding:8px 14px;max-width:min(92vw,460px);text-align:center}
+
+/* controls */
+#controls{position:fixed;inset:auto 0 0 0;height:190px;z-index:15;pointer-events:none}
+#controls.off{opacity:0;pointer-events:none}
+#controls.off *{pointer-events:none!important}
+.pad{position:absolute;left:14px;bottom:18px;width:156px;height:156px;display:grid;grid-template:repeat(3,52px)/repeat(3,52px)}
+.pad button,.acts button{pointer-events:auto;border:2px solid #2a2118;background:rgba(243,231,204,.85);color:var(--ink);border-radius:12px;font-size:22px;font-weight:600;touch-action:none}
+.pad button.down,.acts button:active{background:var(--gold)}
+#pad-up{grid-area:1/2}#pad-left{grid-area:2/1}#pad-right{grid-area:2/3}#pad-down{grid-area:3/2}
+.acts{position:absolute;right:16px;bottom:24px;display:flex;gap:12px;align-items:flex-end}
+.acts button{width:76px;height:76px;border-radius:50%;font-size:17px}
+#btn-strike{background:rgba(232,170,150,.9)}
+body[data-ctl="hold"] .pad{display:none}
+.hold-ring{position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid rgba(255,246,201,.8);border-radius:50%;pointer-events:none;z-index:14}
+.ctl-pick{display:flex;gap:8px;justify-content:center;align-items:center;margin:14px 0 0;flex-wrap:wrap;font-size:14px;color:#cfd8b8}
+.ctl-pick button{border:1px solid #6f8f52;background:transparent;color:#e8e2cf;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px}
+.ctl-pick button[aria-pressed="true"]{background:#e8d9b0;color:#2a2118;border-color:#e8d9b0}
+.keys-hint{position:absolute;right:16px;bottom:6px;font-size:13px;color:#cfd8b8;pointer-events:none}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.pad,.acts{display:none}#toast{bottom:40px}}
+
+/* dialogue */
+#dialog{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px max(3vw,12px) 16px;display:grid;place-items:center}
+#dialog .box{width:min(100%,680px);background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:14px 16px 12px;box-shadow:0 6px 0 rgba(0,0,0,.4)}
+#dlg-who{font-weight:600;font-size:15px;color:var(--clay);min-height:1em}
+#dlg-text{margin:4px 0 10px;font-size:19px;line-height:1.4}
+#dlg-choices{display:grid;gap:8px}
+.choice{min-height:46px;text-align:left;padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:#fff8e6;color:var(--ink);font-size:17px}
+.choice.next{justify-self:end;text-align:center;min-width:110px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.choice:disabled{opacity:.45;cursor:default}
+.choice:focus-visible,.go:focus-visible,.top-btns button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* split */
+#split{position:fixed;inset:0;z-index:45;background:#0e150b;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:18px max(4vw,14px);gap:12px;overflow:auto;touch-action:pan-y}
+#split h2{margin:0;text-align:center;font-weight:600;font-size:28px}
+#split-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}
+.side{background:var(--paper);color:var(--ink);border-radius:10px;padding:14px;border-top:6px solid #7f7aa6;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.side:nth-child(2){border-top-color:var(--clay)}
+.side h3{margin:0;font-size:20px;line-height:1.15}
+.side p{margin:0;font-size:17px;flex:1}
+.side.lived{box-shadow:0 0 0 3px var(--gold) inset}
+.foot{text-align:center;font-style:italic;color:#cfd8b8}
+#split-go{display:grid;place-items:center;min-height:50px}
+
+/* tree */
+#tree{position:fixed;inset:0;z-index:46;background:linear-gradient(#1b2a15,#0e150b);display:grid;grid-template-rows:auto minmax(0,1fr) auto;touch-action:pan-x pan-y}
+#tree header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 4px;gap:10px}
+#tree h2{margin:0;font-size:26px;font-weight:600}
+#tree-close{min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--paper);color:var(--ink);font-weight:600}
+#tree-svg{overflow:auto;display:grid;place-items:end center;padding:0 8px}
+#tree-svg svg{display:block}
+.limb{fill:none;stroke:#7a5230;stroke-linecap:round}
+.limb.dead{stroke:#8f8a80;stroke-dasharray:6 5}
+.pot{fill:var(--clay)}.pot-rim{fill:#c46a4b}
+.knot circle{fill:#7a5230;stroke:#2a2118;stroke-width:1.5}
+.knot.tip circle{fill:var(--leaf)}
+.knot.withered circle{fill:#9a948a}
+.knot.fork circle{fill:var(--gold)}
+.knot.here circle{stroke:#fff6c9;stroke-width:3}
+.leafy{fill:#3f8a3f;opacity:.9}
+.knot text{fill:#e9e2cc;font:14px "EB Garamond",serif}
+.knot{cursor:pointer;outline:none}.knot:focus-visible circle{stroke:var(--gold);stroke-width:4}
+#tree footer{background:var(--paper);color:var(--ink);padding:12px 16px 16px;display:grid;gap:4px}
+#tree-stats{font-weight:600}
+#tree-skills,.rule{font-size:15px;color:#4a3d2c}
+#knot{min-height:3.2em}#knot p{margin:2px 0}#knot .inherit{font-style:italic;color:#3c5f2f}
+
+/* end */
+#end{position:fixed;inset:0;z-index:48;display:grid;place-items:center;background:rgba(10,15,8,.82);padding:16px}
+#end .box{background:var(--paper);color:var(--ink);border-radius:12px;padding:20px;max-width:460px;text-align:center}
+#end h2{margin:0 0 8px;font-size:28px}
+#end .row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+
+@media (max-width:600px){#split-sides{grid-template-columns:1fr}.side{min-height:0}#dlg-text{font-size:18px}.mode{grid-template-columns:1fr}.mode .btns{grid-row:auto;grid-column:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="world"></div>
+
+<section id="title">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 340 300">
+      <ellipse cx="170" cy="286" rx="120" ry="10" fill="#0a1007"/>
+      <path d="M170 250 C168 200 150 180 120 150 C100 130 86 120 60 118" fill="none" stroke="#7a5230" stroke-width="12" stroke-linecap="round"/>
+      <path d="M170 250 C172 205 190 170 226 140 C250 122 268 110 290 104" fill="none" stroke="#7a5230" stroke-width="12" stroke-linecap="round"/>
+      <path d="M150 182 C150 150 160 120 168 92" fill="none" stroke="#7a5230" stroke-width="8" stroke-linecap="round"/>
+      <path d="M120 150 C118 130 104 112 96 92" fill="none" stroke="#8f8a80" stroke-width="5" stroke-dasharray="6 5" stroke-linecap="round"/>
+      <g fill="#3f8a3f"><ellipse cx="56" cy="112" rx="34" ry="20"/><ellipse cx="292" cy="98" rx="36" ry="21"/><ellipse cx="168" cy="82" rx="38" ry="22"/></g>
+      <g fill="#5aa64f"><ellipse cx="66" cy="104" rx="20" ry="11"/><ellipse cx="282" cy="90" rx="22" ry="12"/><ellipse cx="160" cy="74" rx="22" ry="12"/></g>
+      <circle cx="96" cy="90" r="6" fill="#9a948a"/>
+      <circle cx="226" cy="140" r="7" fill="#e0b04c"/>
+      <path d="M96 252 L244 252 L226 286 L114 286 Z" fill="#a8553a"/><rect x="88" y="242" width="164" height="14" rx="4" fill="#c46a4b"/>
+    </svg>
+  </div>
+  <div class="card">
+    <h1>Beneath the Branches</h1>
+    <p class="sub">A garden where you can't choose which future you get. Two first slices to try.</p>
+    <div class="mode">
+      <h2>Wanderer</h2>
+      <div class="btns"><button class="go alt" id="cont-story" hidden>Continue</button><button class="go" id="new-story">Play</button></div>
+      <p>The story RPG. Walk, talk and choose. One quiet wrong, and both of its branches.</p>
+    </div>
+    <div class="mode">
+      <h2>Warden</h2>
+      <div class="btns"><button class="go alt" id="cont-action" hidden>Continue</button><button class="go" id="new-action">Play</button></div>
+      <p>The action RPG. Into the Fen, where the Netters try to add you up.</p>
+    </div>
+    <div class="ctl-pick" role="group" aria-label="How to walk on a phone">Walk by: <button id="ctl-hold" aria-pressed="true">Holding the screen</button><button id="ctl-pad" aria-pressed="false">Arrow pad</button></div>
+    <p class="note" id="title-note">On a phone, hold your finger on the screen where you want to walk, and tap Talk. On a computer: arrows or WASD to walk, Space to talk, J to strike, T for your tree.</p>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <button class="chip" id="hud-chip" aria-expanded="false" aria-label="Your stats. Tap to show your goal."><span class="chip-row"><span id="stats"></span><span id="sap"></span><span class="chip-more" aria-hidden="true">▾</span></span><span id="goal"></span></button>
+  <div class="top-btns"><button id="btn-tree">Tree</button><button id="btn-sound" aria-pressed="true" aria-label="Sound on">♪</button><button id="btn-menu" aria-label="Menu">☰</button></div>
+</div>
+<div id="banner" hidden></div>
+<div id="toast" hidden></div>
+
+<div id="controls" hidden>
+  <div class="pad">
+    <button id="pad-up" aria-label="Walk up">▲</button>
+    <button id="pad-left" aria-label="Walk left">◀</button>
+    <button id="pad-right" aria-label="Walk right">▶</button>
+    <button id="pad-down" aria-label="Walk down">▼</button>
+  </div>
+  <div class="acts">
+    <button id="btn-strike" hidden>Strike</button>
+    <button id="btn-talk">Talk</button>
+  </div>
+</div>
+
+<div id="dialog" hidden><div class="box" role="dialog" aria-live="polite"><div id="dlg-who"></div><p id="dlg-text"></p><div id="dlg-choices"></div></div></div>
+
+<section id="split" hidden>
+  <h2 id="split-title"></h2>
+  <div id="split-sides"></div>
+  <div><p class="foot" id="split-foot"></p><div id="split-go"></div></div>
+</section>
+
+<section id="tree" hidden>
+  <header><h2>Your Soul Tree</h2><button id="tree-close">Close</button></header>
+  <div id="tree-svg"></div>
+  <footer>
+    <div id="tree-stats"></div>
+    <div id="tree-skills"></div>
+    <div class="rule">No total. Each branch is whole.</div>
+    <div id="knot"></div>
+  </footer>
+</section>
+
+<section id="end" hidden>
+  <div class="box"><h2>End of the first slice</h2><p id="end-text"></p>
+    <div class="row"><button class="go alt" id="end-walk">Keep walking</button><button class="go" id="end-title">Back to the title</button></div>
+  </div>
+</section>
+
+<script src="phaser.min.js"></script>
+<script src="logic.js"></script>
+<script src="art.js"></script>
+<script src="audio/btb-audio.js" data-base="audio/"></script>
+<script src="game.js"></script>
+</body>
+</html>
