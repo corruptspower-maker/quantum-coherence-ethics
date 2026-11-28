@@ -25,8 +25,12 @@
   <text x="662" y="284" font-family="'Comic Sans MS',cursive" font-size="18" fill="#1a1a2e"
         transform="rotate(-4, 662, 284)">this one</text>
 
-  <text x="400" y="490" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">And the thing I do not experience is both of those</text>
-  <text x="400" y="524" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">inside one concomitant experience&#8212;</text>
+  <!-- concomitant branches, distributive experience: the branches happen
+       together, side by side; no single experience holds both. -->
+  <text x="400" y="478" font-family="Georgia,serif" font-size="26" font-style="italic"
+        fill="#5c1212" text-anchor="middle">Both of those happen, concomitant, side by side.</text>
+  <text x="400" y="512" font-family="Georgia,serif" font-size="26" font-style="italic"
+        fill="#5c1212" text-anchor="middle">But no single experience of mine holds both.</text>
+  <text x="400" y="546" font-family="Georgia,serif" font-size="26" font-style="italic"
+        fill="#5c1212" text-anchor="middle">The experience is distributive, not conjunctive&#8212;</text>
 </svg>
