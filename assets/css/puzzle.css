@@ -1,80 +1,366 @@
-/* puzzle.css — shared chrome for the stick-figure gates.
-   The plates themselves are parchment; this is the frame around them. */
+/* puzzle.css — the gates.
+   A gate is a leaf of parchment laid on the dark desk you came from.
+   The plates are framed like an illuminated panel; the questions are
+   rubricated in the same oxblood the plates are drawn in.
 
-.pz { max-width: 940px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+   Palette: the parchment you chose (#f5f2eb page, #c09040 plate),
+   the house ink (#1a1916), oxblood rubric (#5c1212, from the plates),
+   the house violet (#534AB7) kept for focus and hover only.
+   No images, no network beyond the fonts already loaded. */
+
+:root {
+  --vellum:     #f5f2eb;
+  --vellum-dk:  #e6d7b0;
+  --plate:      #c09040;
+  --rubric:     #5c1212;
+  --gilt:       #a87a2a;
+  --desk:       #15100b;
+  --ink-soft:   rgba(26, 25, 22, .62);
+  --ink-faint:  rgba(26, 25, 22, .38);
+  --display:    'IM Fell English SC', 'EB Garamond', Georgia, serif;
+}
+
+/* ── the desk the leaf lies on ── */
+
+html:has(body.gate) { background: var(--desk); }
+
+body.gate {
+  max-width: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3.5rem) clamp(.5rem, 3vw, 2rem) 5rem;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 18%, rgba(255, 184, 96, .16), transparent 70%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, .7), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .32' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--desk);
+}
+
+/* ── the leaf ── */
+
+.pz {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 6vw, 4.25rem) clamp(1.25rem, 6vw, 4.75rem) clamp(2rem, 6vw, 4rem);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23f)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 40%, var(--vellum) 45%, #efe5cc 78%, var(--vellum-dk) 100%);
+  box-shadow:
+    inset 0 0 70px rgba(122, 80, 20, .28),
+    inset 0 0 6px rgba(122, 80, 20, .35),
+    0 2px 0 rgba(0, 0, 0, .4),
+    0 28px 60px -12px rgba(0, 0, 0, .75),
+    0 10px 24px rgba(0, 0, 0, .45);
+  border-radius: 2px 3px 2px 4px;
+}
+
+/* the scribe's margin frame: a double rule pricked into the leaf */
+.pz::before {
+  content: '';
+  position: absolute;
+  inset: clamp(.6rem, 1.6vw, 1rem);
+  border: 1px solid rgba(92, 18, 18, .28);
+  outline: 1px solid rgba(92, 18, 18, .14);
+  outline-offset: -5px;
+  pointer-events: none;
+}
+
+/* ── head: the seal and the gate's name ── */
+
+.pz-head {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.pz-seal {
+  display: grid; place-items: center;
+  width: 4.2rem; height: 4.2rem;
+  margin-bottom: .9rem;
+  border-radius: 50% 47% 52% 49% / 49% 53% 47% 51%;
+  background:
+    radial-gradient(circle at 36% 30%, rgba(255, 255, 255, .22), transparent 42%),
+    radial-gradient(circle at 50% 50%, #7a1d1a 0 55%, #5c1212 70%, #3e0a0a 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(0, 0, 0, .12),
+    inset 0 0 0 6px rgba(255, 210, 170, .12),
+    0 3px 6px rgba(60, 10, 10, .45);
+  color: #f2d9b4;
+  font-family: var(--display);
+  font-size: 1.35rem; line-height: 1;
+  letter-spacing: .04em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 220, 190, .18);
+  transform: rotate(-6deg);
+}
 
 .pz-meta {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
-  color: rgba(26,25,22,.5); margin-bottom: .4rem;
+  margin: 0;
+  font-family: var(--display);
+  color: var(--rubric);
+  line-height: 1.35;
 }
-.pz h1 { font-size: 1.9rem; margin-bottom: 1.6rem; font-weight: 400; }
+.pz-meta-num {
+  display: block;
+  font-size: .82rem; letter-spacing: .32em;
+  color: var(--ink-soft);
+}
+.pz-meta-name {
+  display: block;
+  font-size: 1.45rem; letter-spacing: .08em;
+}
+.pz-cleared {
+  margin: .35rem 0 0;
+  font-style: italic; font-size: .98rem;
+  color: var(--gilt);
+}
 
-.pz-plate { border: 1px solid rgba(26,25,22,.25); background: #c09040; line-height: 0; }
-.pz-plate img { width: 100%; height: auto; display: block; }
+.pz h1 {
+  font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+  font-weight: 400;
+  text-align: center;
+  color: var(--ink-soft);
+  margin: 0 0 1.9rem;
+  line-height: 1.35;
+}
+
+/* rubricated fleuron under the title, and between teaching and test */
+.pz h1::after,
+.pz-rule::after {
+  content: '\2766';                         /* ❦ */
+  display: block;
+  margin-top: .5rem;
+  font-style: normal; font-size: 1.15rem;
+  color: var(--rubric);
+  opacity: .8;
+}
+
+/* ── the plate, framed like an illuminated panel ── */
+
+.pz-plate {
+  line-height: 0;
+  padding: 7px;
+  background: var(--plate);
+  border: 1px solid rgba(92, 18, 18, .55);
+  box-shadow:
+    0 0 0 5px #efe3c6,
+    0 0 0 6px rgba(168, 122, 42, .75),
+    0 0 0 9px #efe3c6,
+    0 0 0 10px rgba(92, 18, 18, .35),
+    0 14px 26px -10px rgba(60, 35, 10, .55);
+  margin: 10px 10px 0;
+}
+.pz-plate img {
+  width: 100%; height: auto; display: block;
+  box-shadow: inset 0 0 0 1px rgba(92, 18, 18, .4);
+  filter: sepia(.08) contrast(1.02);
+}
 
 .pz-turn {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; margin-top: 1rem; flex-wrap: wrap;
+  gap: 1rem; flex-wrap: wrap;
+  margin-top: 1.9rem;
 }
 .pz-count {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: .8rem; color: rgba(26,25,22,.45); letter-spacing: .08em;
+  font-family: var(--display);
+  font-size: .95rem; letter-spacing: .14em;
+  color: var(--ink-faint);
 }
-.pz-btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+.pz-btns { display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; align-items: center; }
 
-.pz-btn {
-  background: transparent; border: 1px solid var(--ink); color: var(--ink);
-  font-family: 'Courier New', Courier, monospace; font-size: .84rem;
-  padding: .55rem 1.1rem; cursor: pointer; letter-spacing: .06em;
+/* ── buttons: lettered, not boxed ── */
+
+.pz .pz-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: .45rem .2rem;
+  font-family: var(--display);
+  font-size: 1.04rem; letter-spacing: .08em;
+  color: var(--rubric);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(92, 18, 18, .25);
+  text-underline-offset: .32em;
+  transition: color 300ms ease, text-decoration-color 300ms ease;
 }
-.pz-btn:hover { border-color: var(--accent); color: var(--accent); }
-.pz-btn:disabled { opacity: .3; cursor: default; }
-.pz-btn:disabled:hover { border-color: var(--ink); color: var(--ink); }
-.pz-btn--quiet { border-color: rgba(26,25,22,.3); color: rgba(26,25,22,.55); }
+.pz .pz-btn:hover { color: var(--accent); text-decoration-color: currentColor; }
+.pz .pz-btn--quiet { color: var(--ink-soft); text-decoration-color: transparent; }
+.pz .pz-btn--quiet:hover { color: var(--accent); }
+.pz .pz-btn:disabled,
+.pz .pz-btn:disabled:hover { opacity: .3; cursor: default; color: var(--ink-soft); text-decoration-color: transparent; }
+
+/* the way forward is set like a stamp */
+.pz .pz-btn--go {
+  padding: .55rem 1.3rem .5rem;
+  text-decoration: none;
+  border: 1px solid rgba(92, 18, 18, .7);
+  outline: 1px solid rgba(92, 18, 18, .3);
+  outline-offset: 3px;
+}
+.pz .pz-btn--go:hover { border-color: var(--accent); outline-color: rgba(83, 74, 183, .35); }
+
+/* submit is the wax: oxblood, lettered in parchment */
+.pz .pz-btn--seal {
+  margin-top: .4rem;
+  padding: .7rem 1.7rem .62rem;
+  color: #f4e6cc;
+  text-decoration: none;
+  background: radial-gradient(circle at 40% 30%, #84231f, var(--rubric) 70%);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 190, .18), 0 3px 8px rgba(60, 10, 10, .35);
+}
+.pz .pz-btn--seal:hover { color: #fff; background: radial-gradient(circle at 40% 30%, #6b63cf, var(--accent) 70%); }
+
+.pz .pz-btn:focus-visible,
+.pz-opt input:focus-visible,
+.pz-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 
 .pz-book { display: block; }
 .pz-book.is-closed { display: none; }
 .pz-test { display: none; }
-.pz-test.is-open { display: block; }
+.pz-test.is-open { display: block; animation: pz-ink 700ms ease both; }
 
-.pz-q { font-size: 1.35rem; margin: 2.2rem 0 .5rem; line-height: 1.5; }
+/* ── the teaching: a written passage with a rubricated initial ── */
+
+.pz-teaching { margin: .4rem auto 0; max-width: 34em; }
+.pz-teaching p {
+  font-size: 1.16rem; line-height: 1.75;
+  margin-bottom: 1.05rem;
+  hanging-punctuation: first;
+}
+.pz-teaching p:last-child { margin-bottom: 0; }
+.pz-teaching p:first-child::first-letter {
+  float: left;
+  font-family: var(--display);
+  font-size: 3.9em; line-height: .78;
+  padding: .08em .1em 0 0;
+  margin-right: .06em;
+  color: var(--rubric);
+  text-shadow: 1px 1px 0 rgba(168, 122, 42, .35);
+}
+
+.pz-rule {
+  border: 0;
+  margin: 2.1rem 0 0;
+  text-align: center;
+}
+.pz-rule::after { margin: 0; }
+
+/* ── the question ── */
+
+.pz-q {
+  font-size: clamp(1.3rem, 3vw, 1.55rem);
+  line-height: 1.45;
+  margin: 1.8rem auto .4rem;
+  max-width: 30em;
+}
+.pz-q::before {
+  content: '\00B6';                          /* ¶ */
+  color: var(--rubric);
+  margin-right: .35em;
+}
 .pz-hint {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: .78rem; color: rgba(26,25,22,.45);
-  letter-spacing: .06em; margin-bottom: 1.6rem;
+  font-family: var(--display);
+  font-size: .9rem; letter-spacing: .16em;
+  color: var(--ink-faint);
+  margin: 0 auto 1.4rem;
+  max-width: 34em;
 }
 
-.pz-opts { list-style: none; margin: 0 0 1.8rem; padding: 0; }
+/* answers are entries on a ruled page, ticked with a pen */
+.pz-opts { list-style: none; margin: 0 auto 1.8rem; padding: 0; max-width: 34em; }
+.pz-opts li { border-bottom: 1px dashed rgba(92, 18, 18, .22); }
+.pz-opts li:first-child { border-top: 1px dashed rgba(92, 18, 18, .22); }
+
 .pz-opt {
-  display: flex; align-items: flex-start; gap: .85rem;
-  padding: .85rem 1rem; margin-bottom: .55rem;
-  border: 1px solid rgba(26,25,22,.2); cursor: pointer;
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: .9rem .6rem;
+  cursor: pointer;
+  transition: background 300ms ease;
 }
-.pz-opt:hover { border-color: rgba(26,25,22,.5); }
-.pz-opt input { margin-top: .35rem; width: 1.05rem; height: 1.05rem; flex: none; cursor: pointer; }
-.pz-opt span { font-size: 1.08rem; line-height: 1.45; }
+.pz-opt:hover { background: rgba(192, 144, 64, .13); }
+
+.pz-opt input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 1.15rem; height: 1.15rem;
+  margin-top: .42rem;
+  border: 1.5px solid rgba(26, 25, 22, .62);
+  border-radius: 1px 2px 1px 3px;
+  background: rgba(255, 255, 255, .25);
+  transform: rotate(-2deg);
+  cursor: pointer;
+}
+.pz-opt input:checked {
+  border-color: var(--rubric);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 4 Q9 10 17 17 M16 3 Q10 9 4 17' fill='none' stroke='%235c1212' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 125% no-repeat,
+    rgba(255, 255, 255, .25);
+}
+.pz-opt span { font-size: 1.1rem; line-height: 1.5; color: var(--ink-soft); transition: color 300ms ease; }
+.pz-opt:has(input:checked) span { color: var(--ink); }
+
+.pz-test > .pz-btn--seal { display: block; margin-left: auto; margin-right: auto; }
+
+/* ── the gloss: what comes back when the answer is not yet right ── */
 
 .pz-route {
-  display: none; margin: 1.8rem 0;
-  border-left: 2px solid #c8b98a;
-  padding: .3rem 0 .3rem 1.4rem;
-  font-style: italic; font-size: 1.08rem; line-height: 1.62;
+  display: none;
+  position: relative;
+  margin: 2rem auto 0;
+  max-width: 34em;
+  padding: 1.2rem 1.4rem 1.2rem 3.2rem;
+  font-style: italic; font-size: 1.1rem; line-height: 1.65;
+  background: rgba(192, 144, 64, .12);
+  border-top: 1px solid rgba(92, 18, 18, .25);
+  border-bottom: 1px solid rgba(92, 18, 18, .25);
 }
-.pz-route.is-open { display: block; }
+.pz-route::before {
+  content: '\261E';                          /* ☞ the manicule */
+  position: absolute; left: 1rem; top: 1.05rem;
+  font-style: normal; font-size: 1.4rem; line-height: 1;
+  color: var(--rubric);
+}
+.pz-route.is-open { display: block; animation: pz-ink 600ms ease both; }
 .pz-route p { margin-bottom: .9rem; }
 .pz-route p:last-child { margin-bottom: 0; }
 
-.pz-back {
-  display: inline-block; margin-top: 2.6rem;
-  font-family: 'Courier New', Courier, monospace; font-size: .8rem;
-  color: rgba(26,25,22,.5); text-decoration: none;
-}
-.pz-back:hover { color: var(--accent); }
+/* ── the way back ── */
 
-/* the canonical teaching passage, between the plates and the test */
-.pz-teaching { margin: 2.4rem 0 0; max-width: 34em; }
-.pz-teaching p { font-size: 1.14rem; line-height: 1.72; margin-bottom: 1.05rem; }
-.pz-teaching p:last-child { margin-bottom: 0; }
-.pz-rule { border: 0; border-top: 1px solid rgba(26,25,22,.18); margin: 2.2rem 0 0; }
-.pz-teaching + .pz-rule + .pz-q { margin-top: 2rem; }
+.pz-back {
+  display: block;
+  width: max-content;
+  margin: 3rem auto 0;
+  font-family: var(--display);
+  font-size: .95rem; letter-spacing: .14em;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.pz-back::before { content: '\2619\2002'; color: var(--rubric); }   /* ☙ */
+.pz-back:hover { color: var(--accent); opacity: 1; }
+
+@keyframes pz-ink {
+  from { opacity: 0; filter: blur(1.5px); }
+  to   { opacity: 1; filter: none; }
+}
+
+@media (max-width: 560px) {
+  body.gate { padding: 0 0 3rem; }
+  .pz { border-radius: 0; box-shadow: inset 0 0 50px rgba(122, 80, 20, .25); }
+  .pz-plate { margin: 7px 7px 0; }
+  .pz-turn { justify-content: center; }
+  .pz-count { width: 100%; text-align: center; }
+  .pz-route { padding-left: 2.6rem; }
+  .pz-route::before { left: .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-test.is-open, .pz-route.is-open { animation: none; }
+}
