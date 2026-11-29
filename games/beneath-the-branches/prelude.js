@@ -224,6 +224,7 @@
         window.removeEventListener('pointercancel', onUp);
         skipBtn.removeEventListener('click', onSkip);
         if (harp) harp.stop(how === 'skip' ? 0.3 : 1.5);
+        try { if (root.contains(document.activeElement)) document.activeElement.blur(); } catch (e) { /* fine */ }
         root.classList.add('gone');
         setTimeout(() => { root.hidden = true; root.classList.remove('bang', 'gone'); textEl.textContent = ''; whoEl.textContent = ''; hintEl.classList.remove('gone'); }, 450);
         resolve(how === 'skip' ? 'skipped' : 'done');
