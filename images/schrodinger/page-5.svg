@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
 
     <line x1="30" y1="486" x2="770" y2="486" stroke-width="3"/>
 
@@ -10,8 +10,8 @@
     <line x1="230" y1="269" x2="225" y2="240" stroke-width="4"/>
     <line x1="244" y1="268" x2="250" y2="239" stroke-width="4"/>
     <line x1="257" y1="273" x2="269" y2="248" stroke-width="4"/>
-    <circle cx="227" cy="294" r="3.4" fill="#5c1212" stroke="none"/>
-    <circle cx="249" cy="294" r="3.4" fill="#5c1212" stroke="none"/>
+    <circle cx="227" cy="294" r="3.4" fill="#2f3a3a" stroke="none"/>
+    <circle cx="249" cy="294" r="3.4" fill="#2f3a3a" stroke="none"/>
     <circle cx="230" cy="278" r="9" stroke-width="3"/>
     <circle cx="250" cy="277" r="9" stroke-width="3"/>
     <line x1="239" y1="278" x2="241" y2="278" stroke-width="3"/>
@@ -36,8 +36,8 @@
     <path d="M 549 265 L 545 238 L 564 255" stroke-width="2.5"/>
     <path d="M 604 271 L 611 231 L 583 257" stroke-width="4.5"/>
     <path d="M 603 265 L 607 238 L 588 255" stroke-width="2.5"/>
-    <circle cx="565" cy="282" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="587" cy="282" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="565" cy="282" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="587" cy="282" r="3.2" fill="#2f3a3a" stroke="none"/>
     <path d="M 564 306 Q 576 299 588 306" stroke-width="3.5"/>
     <line x1="576" y1="321" x2="576" y2="404" stroke-width="5.5"/>
     <line x1="576" y1="336" x2="540" y2="374" stroke-width="4.5"/>
@@ -50,7 +50,7 @@
   </g>
 
   <text x="376" y="252" font-family="Georgia,serif" font-size="46" font-style="italic"
-        fill="#5c1212" text-anchor="middle">&#8220;Nyan.&#8221;</text>
+        fill="#2f3a3a" text-anchor="middle">&#8220;Nyan.&#8221;</text>
 
   <text x="650" y="212" font-family="'Comic Sans MS',cursive" font-size="17" fill="#1a1a2e" transform="rotate(-4, 650, 212)">O-M-G is he ever</text>
   <text x="650" y="234" font-family="'Comic Sans MS',cursive" font-size="17" fill="#1a1a2e" transform="rotate(-4, 650, 234)">gonna grow out of</text>
@@ -58,5 +58,5 @@
   <text x="650" y="280" font-family="'Comic Sans MS',cursive" font-size="17" fill="#1a1a2e" transform="rotate(-4, 650, 280)">Baka.</text>
 
   <text x="400" y="566" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">&#8212;&#8202;and Shrody just goes&#8212;</text>
+        fill="#2f3a3a" text-anchor="middle">&#8212;&#8202;and Shrody just goes&#8212;</text>
 </svg>

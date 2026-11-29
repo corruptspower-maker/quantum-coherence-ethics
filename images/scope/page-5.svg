@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="800" y2="500" stroke-width="5"/>
     <g stroke-width="2.5" opacity="0.45">
       <line x1="90" y1="500" x2="78" y2="518"/>
@@ -15,8 +15,8 @@
     </g>
     <!-- crouched at the far end, peering along it -->
     <circle cx="196" cy="352" r="31" stroke-width="5"/>
-    <circle cx="210" cy="350" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="188" cy="350" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="210" cy="350" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="188" cy="350" r="3.2" fill="#2f3a3a" stroke="none"/>
     <line x1="186" y1="370" x2="208" y2="370" stroke-width="3.2"/>
     <path d="M 214 336 Q 240 330 246 342" stroke-width="4"/>
     <line x1="196" y1="383" x2="204" y2="436" stroke-width="5.5"/>
@@ -30,5 +30,5 @@
   <text x="620" y="404" font-family="'Comic Sans MS',cursive" font-size="18" fill="#1a1a2e"
         text-anchor="middle" transform="rotate(-3, 620, 404)">still looking</text>
   <text x="400" y="566" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">So I went looking for the edge of the floor.</text>
+        fill="#2f3a3a" text-anchor="middle">So I went looking for the edge of the floor.</text>
 </svg>

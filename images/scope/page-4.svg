@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="5"/>
     <line x1="452" y1="392" x2="676" y2="392" stroke-width="6"/>
     <line x1="472" y1="392" x2="472" y2="500" stroke-width="5"/>
@@ -10,8 +10,8 @@
     <path d="M 592 362 Q 608 366 598 380" stroke-width="3.5"/>
     <!-- crouched, looking at the floor under the table -->
     <circle cx="272" cy="336" r="31" stroke-width="5"/>
-    <circle cx="286" cy="336" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="264" cy="336" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="286" cy="336" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="264" cy="336" r="3.2" fill="#2f3a3a" stroke="none"/>
     <ellipse cx="278" cy="356" rx="8" ry="10" stroke-width="3.2"/>
     <line x1="272" y1="367" x2="278" y2="424" stroke-width="5.5"/>
     <line x1="274" y1="386" x2="336" y2="444" stroke-width="4.5"/>
@@ -31,5 +31,5 @@
     </g>
   </g>
   <text x="400" y="566" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">It applied to that too.</text>
+        fill="#2f3a3a" text-anchor="middle">It applied to that too.</text>
 </svg>

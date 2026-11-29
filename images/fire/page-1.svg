@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="3"/>
     <line x1="500" y1="492" x2="608" y2="466" stroke-width="9"/>
     <line x1="504" y1="466" x2="612" y2="492" stroke-width="9"/>
@@ -15,8 +15,8 @@
     <path d="M 546 458 Q 540 412 570 384 Q 566 424 586 404 Q 598 434 570 458 Z" stroke-width="3.5"/>
     <!-- our guy, receiving the watch -->
     <circle cx="248" cy="300" r="31" stroke-width="5"/>
-    <circle cx="260" cy="293" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="238" cy="293" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="260" cy="293" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="238" cy="293" r="3.2" fill="#2f3a3a" stroke="none"/>
     <line x1="236" y1="316" x2="260" y2="316" stroke-width="3.4"/>
     <line x1="248" y1="331" x2="248" y2="412" stroke-width="5.5"/>
     <line x1="248" y1="348" x2="212" y2="386" stroke-width="4.5"/>
@@ -27,5 +27,5 @@
     <line x1="270" y1="472" x2="288" y2="494" stroke-width="4.5"/>
   </g>
   <text x="400" y="562" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">They left me the fire.</text>
+        fill="#2f3a3a" text-anchor="middle">They left me the fire.</text>
 </svg>

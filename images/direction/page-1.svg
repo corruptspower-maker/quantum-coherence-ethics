@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="3"/>
     <line x1="612" y1="500" x2="612" y2="96" stroke-width="10"/>
     <line x1="700" y1="500" x2="700" y2="96" stroke-width="10"/>
@@ -19,8 +19,8 @@
     <path d="M 546 220 Q 572 262 546 304" stroke-width="3" opacity="0.5"/>
     <!-- figure, leaning in, hand cupped to the ear -->
     <circle cx="470" cy="268" r="31" stroke-width="5"/>
-    <circle cx="484" cy="262" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="462" cy="262" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="484" cy="262" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="462" cy="262" r="3.2" fill="#2f3a3a" stroke="none"/>
     <line x1="460" y1="286" x2="482" y2="286" stroke-width="3.4"/>
     <path d="M 500 262 Q 516 258 514 274 Q 512 286 500 282" stroke-width="4"/>
     <line x1="474" y1="299" x2="466" y2="404" stroke-width="5.5"/>
@@ -32,5 +32,5 @@
     <line x1="494" y1="466" x2="514" y2="492" stroke-width="4.5"/>
   </g>
   <text x="400" y="562" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">I could hear one of them through the wall.</text>
+        fill="#2f3a3a" text-anchor="middle">I could hear one of them through the wall.</text>
 </svg>

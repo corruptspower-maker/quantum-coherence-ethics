@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
 
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="3"/>
 
@@ -19,8 +19,8 @@
     <!-- cat mouth -->
     <path d="M 388 276 Q 394 282 400 276 Q 406 282 412 276" stroke-width="3"/>
     <!-- whisker dots -->
-    <circle cx="376" cy="277" r="2" fill="#5c1212" stroke="none"/>
-    <circle cx="424" cy="277" r="2" fill="#5c1212" stroke="none"/>
+    <circle cx="376" cy="277" r="2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="424" cy="277" r="2" fill="#2f3a3a" stroke="none"/>
 
     <!-- TONGUE, out, reaching the back of the hand -->
     <path d="M 396 282 Q 380 296 358 292" stroke-width="5"/>
@@ -57,7 +57,7 @@
         transform="rotate(-5, 606, 278)">paw-paw</text>
 
   <text x="400" y="564" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">&#8212;&#8202;and I hit him with the classic paw-paw, fists tucked,</text>
+        fill="#2f3a3a" text-anchor="middle">&#8212;&#8202;and I hit him with the classic paw-paw, fists tucked,</text>
   <text x="400" y="596" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">licking the back of my hand, ears on&#8212;</text>
+        fill="#2f3a3a" text-anchor="middle">licking the back of my hand, ears on&#8212;</text>
 </svg>

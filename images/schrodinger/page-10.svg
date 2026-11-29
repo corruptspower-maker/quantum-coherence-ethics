@@ -2,7 +2,7 @@
   <rect width="800" height="620" fill="#c09040"/>
 
   <!-- TWO panels. separate. each whole. never merged. -->
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
 
     <rect x="88" y="120" width="284" height="252" rx="4" stroke-width="6"/>
     <rect x="428" y="120" width="284" height="252" rx="4" stroke-width="6"/>
@@ -12,8 +12,8 @@
       <circle cx="564" cy="404" r="27"/>
       <path d="M 545 385 L 540 362 L 558 377"/>
       <path d="M 583 385 L 588 362 L 570 377"/>
-      <circle cx="555" cy="401" r="2.8" fill="#5c1212" stroke="none"/>
-      <circle cx="573" cy="401" r="2.8" fill="#5c1212" stroke="none"/>
+      <circle cx="555" cy="401" r="2.8" fill="#2f3a3a" stroke="none"/>
+      <circle cx="573" cy="401" r="2.8" fill="#2f3a3a" stroke="none"/>
       <path d="M 555 414 Q 560 419 564 414 Q 568 419 573 414" stroke-width="3"/>
       <line x1="536" y1="408" x2="518" y2="404" stroke-width="2.4"/>
       <line x1="592" y1="408" x2="610" y2="404" stroke-width="2.4"/>
@@ -38,7 +38,7 @@
     </g>
 
     <!-- P = 1 under each. neither is a fraction. -->
-    <g stroke="none" fill="#5c1212">
+    <g stroke="none" fill="#2f3a3a">
       <text x="230" y="410" font-family="Georgia,serif" font-size="22" font-style="italic"
             text-anchor="middle">P = 1</text>
       <text x="570" y="410" font-family="Georgia,serif" font-size="22" font-style="italic"
@@ -47,7 +47,7 @@
   </g>
 
   <text x="400" y="504" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">&#8212;&#8202;because the unity of the experience</text>
+        fill="#2f3a3a" text-anchor="middle">&#8212;&#8202;because the unity of the experience</text>
   <text x="400" y="538" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">never depended on holding both at once.</text>
+        fill="#2f3a3a" text-anchor="middle">never depended on holding both at once.</text>
 </svg>

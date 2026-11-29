@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="3"/>
 
     <!-- a single branch, curving, close up -->
@@ -20,7 +20,7 @@
       <line x1="496" y1="286" x2="496" y2="300" stroke-width="3"/>
       <line x1="526" y1="286" x2="526" y2="296" stroke-width="3"/>
       <line x1="556" y1="286" x2="556" y2="300" stroke-width="3"/>
-      <text x="440" y="311" font-family="Georgia,serif" font-size="17" fill="#5c1212"
+      <text x="440" y="311" font-family="Georgia,serif" font-size="17" fill="#2f3a3a"
             text-anchor="middle" stroke="none" letter-spacing="3">UTILITARIANISM</text>
     </g>
 
@@ -38,5 +38,5 @@
         transform="rotate(-4, 600, 434)">the ruler is straight</text>
 
   <text x="400" y="562" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">The first one did not reach.</text>
+        fill="#2f3a3a" text-anchor="middle">The first one did not reach.</text>
 </svg>
