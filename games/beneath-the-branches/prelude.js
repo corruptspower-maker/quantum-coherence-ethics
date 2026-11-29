@@ -69,11 +69,11 @@
       });
     }
     // now and then a cloud of light (a nebula cluster) on the far layer
-    if (L.depth < 0.3 && r() < 0.16) {
+    if (L.depth < 0.3 && r() < 0.3) {
       const hue = [205, 265, 320, 185, 30][Math.floor(r() * 5)];
       const blobs = [];
       const bx = (cx + 0.5) * CELL, by = (cy + 0.5) * CELL;
-      for (let i = 0; i < 6; i++) blobs.push({ x: bx + (r() - 0.5) * CELL * 0.9, y: by + (r() - 0.5) * CELL * 0.9, rad: CELL * (0.25 + r() * 0.45), hue: hue + (r() - 0.5) * 40, a: 0.05 + r() * 0.07 });
+      for (let i = 0; i < 6; i++) blobs.push({ x: bx + (r() - 0.5) * CELL * 0.9, y: by + (r() - 0.5) * CELL * 0.9, rad: CELL * (0.25 + r() * 0.45), hue: hue + (r() - 0.5) * 40, a: 0.08 + r() * 0.1 });
       c.cloud = blobs;
       // a cluster of stars inside the cloud
       for (let i = 0; i < 40; i++) {
@@ -147,7 +147,7 @@
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = root.clientWidth || window.innerWidth; H = root.clientHeight || window.innerHeight;
         if (canvas) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; }
-        R = Math.max(18, Math.min(W, H) * 0.055);
+        R = Math.max(22, Math.min(W, H) * 0.07);
       }
       size();
       window.addEventListener('resize', size);
@@ -253,6 +253,8 @@
       window.addEventListener('keyup', onKeyUp, true);
       skipBtn.addEventListener('click', onSkip);
 
+      const touch = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+      hintEl.textContent = touch ? 'Hold the screen to drift. Tap for the next whisper.' : 'Hold the mouse, or use the arrows, to drift. Space for the next whisper.';
       caption('Before the branching.');
 
       // no canvas (an old browser or a test): the words still play, the stars don't
