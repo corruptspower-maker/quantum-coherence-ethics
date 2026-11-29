@@ -1,0 +1,184 @@
+/* linking-book.css — the last page of Primal Elements.
+   An open book whose right-hand page holds a window into the game,
+   after the linking books of Myst: touch the window and you go through. */
+
+.lb-ribbon {
+  display: inline-block;
+  margin: 0.2rem 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #854F0B;
+  text-decoration: none;
+  border-bottom: 1px dotted #EF9F27;
+}
+.lb-ribbon:hover { color: #3C3489; border-bottom-color: #534AB7; }
+
+.lb {
+  margin: 4rem -24px 3rem;
+  padding: 22px;
+  background: #3b2416;
+  background-image: linear-gradient(135deg, #4a2d1b 0%, #2e1b10 100%);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 2px #5a3a24;
+}
+
+.lb-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  background: #efe3c2;
+  border-radius: 4px;
+  box-shadow: inset 0 0 40px rgba(110, 80, 30, 0.25);
+  position: relative;
+}
+/* the gutter */
+.lb-spread::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 44.4%;
+  width: 18px; margin-left: -9px;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(80,55,20,0.28) 50%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
+}
+
+.lb-page { padding: 28px 26px; min-width: 0; }
+
+.lb-left h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 0.3rem;
+  color: #2a2118;
+}
+.lb-left .lb-sub {
+  font-style: italic;
+  color: #5c4a33;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+.lb-left .lb-head {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6f45;
+  margin: 1.2rem 0 0.3rem;
+}
+.lb-left p { font-size: 1rem; line-height: 1.55; color: #2a2118; margin-bottom: 0.6em; }
+.lb-place { list-style: none; padding: 0; margin: 0; }
+.lb-place li { font-size: 1rem; line-height: 1.5; margin-bottom: 0.5em; color: #2a2118; }
+.lb-place b { font-weight: 500; }
+.lb-place .lb-aim { font-style: italic; color: #5c4a33; }
+.lb-small { font-family: 'Inter', sans-serif; font-size: 0.75rem !important; color: #7a6548 !important; line-height: 1.5 !important; }
+.lb-apk {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #2a2118;
+  border: 1px solid #2a2118;
+  border-radius: 6px;
+  padding: 6px 12px;
+  text-decoration: none;
+}
+.lb-apk:hover { background: #2a2118; color: #efe3c2; }
+.lb-apk[hidden] { display: none; }
+
+/* the window */
+.lb-right { display: flex; flex-direction: column; align-items: stretch; justify-content: center; }
+.lb-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
+  background: #0c1409;
+  border: 6px solid #2a2118;
+  outline: 1px solid #8a6f45;
+  outline-offset: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+.lb-window iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0; display: block;
+  background: #14200f;
+}
+/* the veil: until you touch the window, it is a picture, not a place.
+   Keeps the page scrolling on phones instead of handing the touch to the game. */
+.lb-veil {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 18px;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%);
+  border: 0; margin: 0; cursor: pointer; width: 100%;
+  font: inherit;
+}
+.lb-veil span {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #f3e7cc;
+  background: rgba(20, 32, 15, 0.78);
+  border: 1px solid #6f8f52;
+  border-radius: 20px;
+  padding: 6px 16px;
+  animation: lb-breathe 3.2s ease-in-out infinite;
+}
+.lb-veil:focus-visible span { outline: 3px solid #e0b04c; outline-offset: 3px; }
+@keyframes lb-breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+.lb-caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #7a6548;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* through the window: the game takes the whole screen */
+.lb-bar { display: none; }
+.lb-window.linked {
+  position: fixed; inset: 0;
+  z-index: 1000;
+  width: 100vw; height: 100vh; height: 100dvh;
+  max-height: none; aspect-ratio: auto;
+  border: 0; outline: 0; border-radius: 0;
+  display: flex; flex-direction: column;
+}
+.lb-window.linked .lb-veil { display: none; }
+.lb-window.linked .lb-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex: none; height: 38px; padding: 0 12px;
+  background: #efe3c2; color: #2a2118;
+  border-bottom: 2px solid #6b5233;
+  font-family: 'EB Garamond', serif; font-size: 1rem;
+}
+.lb-bar button {
+  font: inherit; font-size: 0.95rem;
+  min-height: 30px; padding: 0 12px;
+  border: 1px solid #2a2118; border-radius: 6px;
+  background: transparent; color: #2a2118; cursor: pointer;
+}
+.lb-bar button:hover { background: #2a2118; color: #efe3c2; }
+.lb-bar .lb-bar-title { font-style: italic; color: #5c4a33; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-window.linked iframe { position: relative; inset: auto; flex: 1 1 auto; height: auto; min-height: 0; }
+body.lb-open { overflow: hidden; }
+
+/* phones: the book stands on its spine, window first */
+@media (max-width: 680px) {
+  .lb { margin: 3rem -36px 2.5rem; padding: 12px; border-radius: 6px; }
+  .lb-spread { grid-template-columns: 1fr; }
+  .lb-spread::after { display: none; }
+  .lb-right { order: -1; padding-bottom: 6px; }
+  .lb-left { border-top: 1px solid rgba(110, 80, 30, 0.3); }
+  .lb-page { padding: 18px 16px; }
+  .lb-window { aspect-ratio: 3 / 4; }
+  .lb-caption { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .lb-veil span { animation: none; } }
+@media print { .lb, .lb-ribbon { display: none; } }

@@ -270,6 +270,7 @@
     .closing-box { page-break-inside: avoid; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/linking-book.css"/>
 </head>
 <body>
 
@@ -277,6 +278,7 @@
 <p class="byline">Power Corrupts &amp; Bereal, Esq. — Draft 2026</p>
 <h1>Quantum Coherence Ethics — Primal Elements</h1>
 <p class="byline" style="margin-top:0.4em;">A distillation of the core concepts of <em>The Ground Beneath the Ought</em></p>
+<a class="lb-ribbon" href="#the-last-page">One page near the back is not like the others</a>
 
 <div class="epigraph">
   Light strikes the prism. Nothing was added.
@@ -619,6 +621,37 @@
     <span style="font-style:normal;font-size:0.85rem;color:var(--teal-600);">Non-finitude is your inheritance. On a long enough timeline, your is becomes your ought.</span>
   </div>
 </div>
+
+<!-- ══════════════ THE LAST PAGE: A WINDOW ══════════════ -->
+<section class="lb" id="the-last-page" aria-label="Beneath the Branches">
+  <div class="lb-spread">
+    <div class="lb-page lb-left">
+      <h3>Beneath the Branches</h3>
+      <p class="lb-sub">A garden where you can&rsquo;t choose which future you get.</p>
+      <p><b>Wanderer</b> walks, talks and chooses. <b>Warden</b> goes into the Fen.</p>
+
+      <p class="lb-head">Where you left off</p>
+      <ul class="lb-place" id="lb-place"></ul>
+      <p class="lb-small">Your place is kept in this browser only. Nothing is sent anywhere.</p>
+
+      <p class="lb-head">Take it with you</p>
+      <p><a class="lb-apk" id="lb-apk" hidden download>Download for Android</a>
+         <span class="lb-small" id="lb-apk-wait">The phone edition is still being bound.</span></p>
+    </div>
+    <div class="lb-page lb-right">
+      <div class="lb-window" id="lb-window">
+        <div class="lb-bar">
+          <span class="lb-bar-title">Beneath the Branches</span>
+          <button type="button" id="lb-back">Back to the book</button>
+        </div>
+        <iframe id="lb-frame" title="Beneath the Branches" allow="fullscreen; autoplay"></iframe>
+        <button type="button" class="lb-veil" id="lb-veil" aria-label="Step through the window into the game"><span>Touch the window to step through</span></button>
+      </div>
+      <p class="lb-caption">On a computer: arrows or WASD to walk, Space to talk.</p>
+    </div>
+  </div>
+</section>
+<script src="assets/js/linking-book.js"></script>
 
 <hr/>
 
