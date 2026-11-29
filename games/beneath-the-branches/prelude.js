@@ -154,6 +154,14 @@
 
       const harp = opts.sound ? makeHarp() : null;
 
+      // a cloud of light behind where you begin, so the first thing you see of yourself is what you block
+      const home = (() => {
+        const r = rng(1201), bx = W / 2, by = H / 2, m = Math.min(W, H), blobs = [], stars = [];
+        for (let i = 0; i < 7; i++) blobs.push({ x: bx + (r() - 0.5) * m * 0.35, y: by + (r() - 0.5) * m * 0.3, rad: m * (0.18 + r() * 0.22), hue: 250 + (r() - 0.5) * 60, a: 0.12 + r() * 0.1 });
+        for (let i = 0; i < 90; i++) { const ang = r() * 6.2832, d = Math.pow(r(), 1.5) * m * 0.32; stars.push({ x: bx + Math.cos(ang) * d, y: by + Math.sin(ang) * d, s: 0.6 + r() * 1.2, b: 0.55 + r() * 0.45, tint: TINTS[Math.floor(r() * 4)], ph: r() * 6.28, sp: 1 + r() * 2 }); }
+        return { cloud: blobs, stars };
+      })();
+
       // where the point is in the no-space, and where it drifts
       const cam = { x: 0, y: 0 };
       const drift = { x: 22, y: 7 };       // slow, steady drift (pixels a second)
@@ -294,8 +302,10 @@
           const ox = cam.x * L.depth, oy = cam.y * L.depth;
           const x0 = Math.floor((ox - 40) / CELL), x1 = Math.floor((ox + W + 40) / CELL);
           const y0 = Math.floor((oy - 40) / CELL), y1 = Math.floor((oy + H + 40) / CELL);
-          for (let cx = x0; cx <= x1; cx++) for (let cy = y0; cy <= y1; cy++) {
-            const cell = cellStars(L, cx, cy);
+          const cells = [];
+          for (let cx = x0; cx <= x1; cx++) for (let cy = y0; cy <= y1; cy++) cells.push(cellStars(L, cx, cy));
+          if (L === LAYERS[0]) cells.push(home);
+          for (const cell of cells) {
             if (cell.cloud) {
               c.globalCompositeOperation = 'lighter';
               for (const b of cell.cloud) {
