@@ -715,8 +715,18 @@
       show($('hud'), true); show($('controls'), true); setControls(true);
       if (S.fork && S.fork.current != null && S.mode === 'action') banner(BONES[S.fork.current].banner);
     };
-    if (fresh) prologue().then(() => { persist(); boot(); });
+    if (fresh) prelude().then(prologue).then(() => { persist(); boot(); });
     else boot();
+  }
+
+  // The prelude: before the branching, before the bang (prelude.js). Plays before a new game.
+  function prelude() {
+    const P = window.BTB_PRELUDE;
+    if (!P) return Promise.resolve();
+    busy = true;
+    let sound = false; try { sound = !!window.BTB_AUDIO && !SND.muted; } catch (e) { /* sound is optional */ }
+    if (sound) tune(null);
+    return P.play({ sound }).catch(() => {}).then(() => { busy = false; if (sound) tune('garden'); });
   }
 
   function toTitle() {

@@ -128,12 +128,38 @@ body[data-ctl="hold"] .pad{display:none}
 #end h2{margin:0 0 8px;font-size:28px}
 #end .row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 
+/* prelude: before the branching, before the bang */
+#prelude{position:fixed;inset:0;z-index:60;background:#000;overflow:hidden;touch-action:none;transition:opacity .45s ease}
+#prelude canvas{position:absolute;inset:0;display:block}
+#prelude .words{position:absolute;left:0;right:0;bottom:max(9vh,64px);display:grid;justify-items:center;gap:8px;padding:0 max(6vw,20px);pointer-events:none}
+#prelude-text{margin:0;max-width:34em;text-align:center;font-size:clamp(17px,2.4vw,22px);line-height:1.5;color:#efe6cf;font-style:italic;opacity:0;transition:opacity .9s ease;text-shadow:0 0 12px #000,0 0 3px #000}
+#prelude-text.poem{white-space:pre-line;text-align:left}
+#prelude-who{margin:0;font-size:14px;letter-spacing:.04em;color:#a59d8a;opacity:0;transition:opacity 1.2s ease .4s;text-align:center}
+#prelude-text.in,#prelude-who.in{opacity:1}
+#prelude-hint{position:absolute;left:0;right:0;top:max(3vh,14px);text-align:center;font-size:13px;color:#6f6a5e;pointer-events:none;transition:opacity 1s ease;padding:0 90px}
+#prelude-hint.gone{opacity:0}
+#prelude-skip{position:absolute;top:10px;right:10px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #4a463d;background:rgba(0,0,0,.5);color:#cfc6b0;font-size:15px;z-index:2}
+#prelude-skip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#prelude::after{content:"";position:absolute;inset:0;background:#fff8e6;opacity:0;pointer-events:none}
+#prelude.bang::after{animation:btb-bang 1.7s ease-out forwards}
+@keyframes btb-bang{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+#prelude.gone{opacity:0}
+@media (max-width:600px){#prelude-text{font-size:17px}#prelude-text.poem{font-size:16px}#prelude-hint{padding:0 84px 0 12px;text-align:left}}
+@media (prefers-reduced-motion:reduce){#prelude.bang::after{animation:none;opacity:.6}}
+
 @media (max-width:600px){#split-sides{grid-template-columns:1fr}.side{min-height:0}#dlg-text{font-size:18px}.mode{grid-template-columns:1fr}.mode .btns{grid-row:auto;grid-column:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="world"></div>
+
+<section id="prelude" hidden aria-label="Prelude">
+  <canvas aria-hidden="true"></canvas>
+  <p id="prelude-hint">Hold the screen, or use the arrows, to drift. Tap or press Space for the next whisper.</p>
+  <button id="prelude-skip">Skip</button>
+  <div class="words" aria-live="polite"><p id="prelude-text"></p><p id="prelude-who"></p></div>
+</section>
 
 <section id="title">
   <div class="art" aria-hidden="true">
@@ -217,6 +243,7 @@ body[data-ctl="hold"] .pad{display:none}
 <script src="logic.js"></script>
 <script src="art.js"></script>
 <script src="audio/btb-audio.js" data-base="audio/"></script>
+<script src="prelude.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
