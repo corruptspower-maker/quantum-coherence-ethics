@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
 
     <line x1="30" y1="492" x2="770" y2="492" stroke-width="3"/>
 
@@ -14,8 +14,8 @@
     <circle cx="596" cy="420" r="17" stroke-width="3.5"/>
     <path d="M 584 408 L 581 394 L 592 403" stroke-width="3.5"/>
     <path d="M 608 408 L 611 394 L 600 403" stroke-width="3.5"/>
-    <circle cx="591" cy="418" r="2" fill="#5c1212" stroke="none"/>
-    <circle cx="601" cy="418" r="2" fill="#5c1212" stroke="none"/>
+    <circle cx="591" cy="418" r="2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="601" cy="418" r="2" fill="#2f3a3a" stroke="none"/>
     <line x1="578" y1="426" x2="566" y2="423" stroke-width="2"/>
     <line x1="614" y1="426" x2="626" y2="423" stroke-width="2"/>
 
@@ -56,7 +56,7 @@
   </g>
 
   <text x="400" y="546" font-family="Georgia,serif" font-size="25" font-style="italic"
-        fill="#5c1212" text-anchor="middle">&#8212;&#8202;and I saunter down to the box, and half-stated, half-sung&#8212;</text>
+        fill="#2f3a3a" text-anchor="middle">&#8212;&#8202;and I saunter down to the box, and half-stated, half-sung&#8212;</text>
   <text x="400" y="588" font-family="Georgia,serif" font-size="29" font-style="italic"
-        fill="#5c1212" text-anchor="middle">&#8220;Tommy the Cat is my name, and I say unto thee&#8212;&#8221;</text>
+        fill="#2f3a3a" text-anchor="middle">&#8220;Tommy the Cat is my name, and I say unto thee&#8212;&#8221;</text>
 </svg>

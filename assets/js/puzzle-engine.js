@@ -30,6 +30,13 @@ var PUZZLE = (function () {
     return n;
   }
 
+  // 1 → I, 5 → V, 10 → X. Small numbers only; a gate has at most a dozen plates.
+  function roman(n) {
+    var out = '', v = [10, 9, 5, 4, 1], r = ['X', 'IX', 'V', 'IV', 'I'];
+    for (var i = 0; i < v.length; i++) { while (n >= v[i]) { out += r[i]; n -= v[i]; } }
+    return out;
+  }
+
   function mount(cfg) {
     var root = cfg.mount || document.body;
     var ext  = cfg.imgExt || '.svg';
@@ -40,8 +47,23 @@ var PUZZLE = (function () {
                   (typeof QCE !== 'undefined') &&
                   QCE.OUGHT.get() >= cfg.level;
 
-    // ── chrome ──
-    root.appendChild(el('p', 'pz-meta', cfg.meta + (cleared ? ' — you have been through this one' : '')));
+    // ── chrome: a wax seal with the gate's numeral, then its name ──
+    var head = el('header', 'pz-head');
+    var m = /^Gate\s+(\d+)\s+of\s+(\d+)\s*[\u2014\u2013-]\s*(.+)$/.exec(cfg.meta || '');
+    if (m) {
+      var seal = el('span', 'pz-seal', roman(+m[1]));
+      seal.setAttribute('aria-hidden', 'true');
+      head.appendChild(seal);
+      var meta = el('p', 'pz-meta');
+      meta.setAttribute('aria-label', cfg.meta);
+      meta.appendChild(el('span', 'pz-meta-num', 'Gate ' + roman(+m[1]) + ' of ' + roman(+m[2])));
+      meta.appendChild(el('span', 'pz-meta-name', m[3]));
+      head.appendChild(meta);
+    } else {
+      head.appendChild(el('p', 'pz-meta', cfg.meta));
+    }
+    if (cleared) head.appendChild(el('p', 'pz-cleared', 'you have been through this one'));
+    root.appendChild(head);
     root.appendChild(el('h1', null, '<em>' + cfg.title + '</em>'));
 
     // ── flip-book ──
@@ -55,9 +77,9 @@ var PUZZLE = (function () {
     var turn  = el('div', 'pz-turn');
     var count = el('span', 'pz-count');
     var btns  = el('span', 'pz-btns');
-    var prev  = el('button', 'pz-btn pz-btn--quiet', '[ back ]');
-    var next  = el('button', 'pz-btn', '[ next page ]');
-    var skip  = el('button', 'pz-btn pz-btn--quiet', '[ skip to the test ]');
+    var prev  = el('button', 'pz-btn pz-btn--quiet', 'back');
+    var next  = el('button', 'pz-btn pz-btn--go', 'next plate');
+    var skip  = el('button', 'pz-btn pz-btn--quiet', 'skip to the test');
     btns.appendChild(prev); btns.appendChild(next); btns.appendChild(skip);
     turn.appendChild(count); turn.appendChild(btns);
     book.appendChild(turn);
@@ -87,14 +109,14 @@ var PUZZLE = (function () {
     });
     test.appendChild(list);
 
-    var submit = el('button', 'pz-btn', '[ submit ]');
+    var submit = el('button', 'pz-btn pz-btn--seal', 'submit');
     test.appendChild(submit);
     var route = el('div', 'pz-route');
     test.appendChild(route);
     if (!cleared) root.appendChild(test);
     if (cleared) skip.style.display = 'none';
 
-    var back = el('a', 'pz-back', '&larr; return to the desk');
+    var back = el('a', 'pz-back', 'return to the desk');
     back.href = cfg.back || '../../desk.html';
     root.appendChild(back);
 
@@ -106,9 +128,9 @@ var PUZZLE = (function () {
 
     function render() {
       img.src = cfg.imgBase + page + ext;
-      count.textContent = page + ' / ' + cfg.pages;
+      count.textContent = 'Plate ' + roman(page) + ' of ' + roman(cfg.pages);
       prev.disabled = (page === 1);
-      next.textContent = (page === cfg.pages) ? (cleared ? '[ the desk ]' : '[ the test ]') : '[ next page ]';
+      next.textContent = (page === cfg.pages) ? (cleared ? 'the desk' : 'the test') : 'next plate';
     }
 
     function openTest() {

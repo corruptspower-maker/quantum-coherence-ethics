@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="3"/>
     <!-- a little table -->
     <line x1="452" y1="392" x2="676" y2="392" stroke-width="6"/>
@@ -18,8 +18,8 @@
     <path d="M 628 362 Q 644 366 634 380" stroke-width="3.5"/>
     <!-- our guy, entirely unbothered -->
     <circle cx="256" cy="288" r="31" stroke-width="5"/>
-    <circle cx="268" cy="282" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="246" cy="282" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="268" cy="282" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="246" cy="282" r="3.2" fill="#2f3a3a" stroke="none"/>
     <line x1="244" y1="306" x2="266" y2="306" stroke-width="3.4"/>
     <line x1="256" y1="319" x2="256" y2="408" stroke-width="5.5"/>
     <line x1="256" y1="338" x2="222" y2="374" stroke-width="4.5"/>
@@ -30,5 +30,5 @@
     <line x1="282" y1="466" x2="302" y2="492" stroke-width="4.5"/>
   </g>
   <text x="400" y="562" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">Then I made a cup of tea.</text>
+        fill="#2f3a3a" text-anchor="middle">Then I made a cup of tea.</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="3"/>
     <line x1="612" y1="500" x2="612" y2="96" stroke-width="10"/>
     <line x1="700" y1="500" x2="700" y2="96" stroke-width="10"/>
@@ -20,8 +20,8 @@
       <line x1="576" y1="268" x2="596" y2="282"/>
     </g>
     <circle cx="452" cy="272" r="31" stroke-width="5"/>
-    <circle cx="466" cy="266" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="444" cy="266" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="466" cy="266" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="444" cy="266" r="3.2" fill="#2f3a3a" stroke="none"/>
     <ellipse cx="456" cy="290" rx="8" ry="10" stroke-width="3.2"/>
     <line x1="454" y1="303" x2="452" y2="406" stroke-width="5.5"/>
     <line x1="453" y1="322" x2="536" y2="242" stroke-width="4.5"/>
@@ -33,5 +33,5 @@
     <line x1="480" y1="466" x2="500" y2="492" stroke-width="4.5"/>
   </g>
   <text x="400" y="562" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">I knocked.</text>
+        fill="#2f3a3a" text-anchor="middle">I knocked.</text>
 </svg>

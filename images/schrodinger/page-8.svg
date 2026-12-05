@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
 
     <line x1="30" y1="492" x2="770" y2="492" stroke-width="3"/>
 
@@ -34,8 +34,8 @@
     <path d="M 211 255 L 207 228 L 226 245" stroke-width="2.5"/>
     <path d="M 266 261 L 273 221 L 245 247" stroke-width="4.5"/>
     <path d="M 265 255 L 269 228 L 250 245" stroke-width="2.5"/>
-    <circle cx="250" cy="274" r="3.2" fill="#5c1212" stroke="none"/>
-    <circle cx="228" cy="274" r="3.2" fill="#5c1212" stroke="none"/>
+    <circle cx="250" cy="274" r="3.2" fill="#2f3a3a" stroke="none"/>
+    <circle cx="228" cy="274" r="3.2" fill="#2f3a3a" stroke="none"/>
     <line x1="238" y1="311" x2="238" y2="396" stroke-width="5.5"/>
     <line x1="238" y1="330" x2="290" y2="352" stroke-width="4.5"/>
     <line x1="238" y1="330" x2="202" y2="368" stroke-width="4.5"/>
@@ -47,5 +47,5 @@
   </g>
 
   <text x="400" y="566" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">And I experience the cat dead, probably just as well.</text>
+        fill="#2f3a3a" text-anchor="middle">And I experience the cat dead, probably just as well.</text>
 </svg>

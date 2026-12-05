@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620">
   <rect width="800" height="620" fill="#c09040"/>
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" stroke-linejoin="round">
     <line x1="30" y1="500" x2="770" y2="500" stroke-width="3"/>
 
     <!-- THE TREE -->
@@ -16,8 +16,8 @@
     <!-- OUR GUY, listing under the weight of the bag -->
     <g transform="rotate(7, 236, 380)">
       <circle cx="236" cy="292" r="31" stroke-width="5"/>
-      <circle cx="225" cy="285" r="3.2" fill="#5c1212" stroke="none"/>
-      <circle cx="247" cy="285" r="3.2" fill="#5c1212" stroke="none"/>
+      <circle cx="225" cy="285" r="3.2" fill="#2f3a3a" stroke="none"/>
+      <circle cx="247" cy="285" r="3.2" fill="#2f3a3a" stroke="none"/>
       <line x1="224" y1="306" x2="248" y2="306" stroke-width="3.4"/>
       <line x1="236" y1="323" x2="236" y2="404" stroke-width="5.5"/>
       <line x1="236" y1="340" x2="200" y2="372" stroke-width="4.5"/>
@@ -44,5 +44,5 @@
   </g>
 
   <text x="400" y="562" font-family="Georgia,serif" font-size="27" font-style="italic"
-        fill="#5c1212" text-anchor="middle">I came to measure it. I brought everything I own.</text>
+        fill="#2f3a3a" text-anchor="middle">I came to measure it. I brought everything I own.</text>
 </svg>

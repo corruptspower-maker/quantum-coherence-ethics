@@ -3,10 +3,10 @@
 
   <!-- the panel that could not be drawn -->
   <rect x="204" y="128" width="392" height="286" rx="4" fill="none"
-        stroke="#5c1212" stroke-width="6"/>
+        stroke="#2f3a3a" stroke-width="6"/>
 
   <!-- faint rubbed-out attempts -->
-  <g fill="none" stroke="#5c1212" stroke-linecap="round" opacity="0.17">
+  <g fill="none" stroke="#2f3a3a" stroke-linecap="round" opacity="0.17">
     <path d="M 268 236 Q 300 200 336 240 Q 302 268 268 236" stroke-width="3"/>
     <path d="M 300 208 L 292 184 L 314 200" stroke-width="3"/>
     <path d="M 430 268 Q 466 232 500 272" stroke-width="3"/>
@@ -28,9 +28,9 @@
   <!-- concomitant branches, distributive experience: the branches happen
        together, side by side; no single experience holds both. -->
   <text x="400" y="478" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">Both of those happen, concomitant, side by side.</text>
+        fill="#2f3a3a" text-anchor="middle">Both of those happen, concomitant, side by side.</text>
   <text x="400" y="512" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">But no single experience of mine holds both.</text>
+        fill="#2f3a3a" text-anchor="middle">But no single experience of mine holds both.</text>
   <text x="400" y="546" font-family="Georgia,serif" font-size="26" font-style="italic"
-        fill="#5c1212" text-anchor="middle">The experience is distributive, not conjunctive&#8212;</text>
+        fill="#2f3a3a" text-anchor="middle">The experience is distributive, not conjunctive&#8212;</text>
 </svg>
